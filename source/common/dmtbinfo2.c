@@ -638,7 +638,18 @@ ACPI_DMTABLE_INFO           AcpiDmTableInfoIvrsHware23[] =
     {ACPI_DMT_FLAG6,        ACPI_IVRS01_FLAG_OFFSET (EfrRegisterImage, 7), "ForcePhyDestSup", 0},
     {ACPI_DMT_FLAG7,        ACPI_IVRS01_FLAG_OFFSET (EfrRegisterImage, 7), "Secure Nested Paging Support (SNPSup)", 0},
 
-    {ACPI_DMT_UINT64,   ACPI_IVRS01_OFFSET (EfrRegisterImage2),     "EFR Image 2", 0},
+    {ACPI_DMT_UINT64,   ACPI_IVRS01_OFFSET (EfrRegisterImage2),     "EFR Image 2 (decoded below)", DT_FLAG},
+    {ACPI_DMT_FLAGS3_0,     ACPI_IVRS01_FLAG_OFFSET (EfrRegisterImage2, 0), "Reserved[1-0]", 0},
+    {ACPI_DMT_FLAG2,        ACPI_IVRS01_FLAG_OFFSET (EfrRegisterImage2, 0), "Tiered Mem Page Migration Support (TMPMSup)", 0},
+    {ACPI_DMT_FLAG3,        ACPI_IVRS01_FLAG_OFFSET (EfrRegisterImage2, 0), "GPA Based DTE GCR3 Ptr (GCR3TRPModeSup)", 0},
+    {ACPI_DMT_FLAG4,        ACPI_IVRS01_FLAG_OFFSET (EfrRegisterImage2, 0), "Masking GAPPInterrupt Support (GAPPIDisSup)", 0},
+    {ACPI_DMT_FLAGS3_5,     ACPI_IVRS01_FLAG_OFFSET (EfrRegisterImage2, 0), "Interrupt Remapping Support (SNPAVICSup)", 0},
+    {ACPI_DMT_FLAGS2_0,     ACPI_IVRS01_FLAG_OFFSET (EfrRegisterImage2, 1), "Interrupt Remapping Count (NumIntRemapSup)", 0},
+    {ACPI_DMT_FLAG2,        ACPI_IVRS01_FLAG_OFFSET (EfrRegisterImage2, 1), "Reserved[10]", 0},
+    {ACPI_DMT_FLAG3,        ACPI_IVRS01_FLAG_OFFSET (EfrRegisterImage2, 1), "HTRangeIgnore", 0},
+    {ACPI_DMT_FLAGS4_4,     ACPI_IVRS01_FLAG_OFFSET (EfrRegisterImage2, 1), "Reserved[15-12]", 0},
+    {ACPI_DMT_FLAGS16_0,    ACPI_IVRS01_FLAG_OFFSET (EfrRegisterImage2, 2), "Reserved[31-16]", 0},
+    {ACPI_DMT_FLAGS32_0,    ACPI_IVRS01_FLAG_OFFSET (EfrRegisterImage2, 4), "Reserved[63-32]", 0},
     ACPI_DMT_TERMINATOR
 };
 
