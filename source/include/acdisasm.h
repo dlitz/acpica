@@ -188,12 +188,13 @@ typedef struct acpi_dmtable_info
 
 /*
  * Values for Opcode above.
- * Note: 0-7 must not change, they are used as a flag shift value. Other
- * than those, new values can be added wherever appropriate.
+ * Note: 0-7 must not change, they are used as a flag shift value.
+ * The ACPI_DMT_FLAGS?_0-7 enums also must be kept together for a similar reason.
+ * Other than those, new values can be added wherever appropriate.
  */
 typedef enum
 {
-    /* Simple Data Types */
+    /* Single-bit flags */
 
     ACPI_DMT_FLAG0          = 0,
     ACPI_DMT_FLAG1          = 1,
@@ -203,16 +204,82 @@ typedef enum
     ACPI_DMT_FLAG5          = 5,
     ACPI_DMT_FLAG6          = 6,
     ACPI_DMT_FLAG7          = 7,
-    ACPI_DMT_FLAGS0,
-    ACPI_DMT_FLAGS1,
-    ACPI_DMT_FLAGS2,
-    ACPI_DMT_FLAGS8_2,
-    ACPI_DMT_FLAGS4,
+
+    /* Multi-bit flags */
+
+    ACPI_DMT_FLAGS2_0,
+    ACPI_DMT_FLAGS2_1,
+    ACPI_DMT_FLAGS2_2,
+    ACPI_DMT_FLAGS2_3,
+    ACPI_DMT_FLAGS2_4,
+    ACPI_DMT_FLAGS2_5,
+    ACPI_DMT_FLAGS2_6,
+    ACPI_DMT_FLAGS2_7,
+#define ACPI_DMT_FLAGS0 ACPI_DMT_FLAGS2_0   /* legacy name */
+#define ACPI_DMT_FLAGS1 ACPI_DMT_FLAGS2_1   /* legacy name */
+#define ACPI_DMT_FLAGS2 ACPI_DMT_FLAGS2_2   /* legacy name */
+#define ACPI_DMT_FLAGS4 ACPI_DMT_FLAGS2_4   /* legacy name */
+
+    ACPI_DMT_FLAGS3_0,
+    ACPI_DMT_FLAGS3_1,
+    ACPI_DMT_FLAGS3_2,
+    ACPI_DMT_FLAGS3_3,
+    ACPI_DMT_FLAGS3_4,
+    ACPI_DMT_FLAGS3_5,
+    ACPI_DMT_FLAGS3_6,
+    ACPI_DMT_FLAGS3_7,
+
     ACPI_DMT_FLAGS4_0,
+    ACPI_DMT_FLAGS4_1,
+    ACPI_DMT_FLAGS4_2,
+    ACPI_DMT_FLAGS4_3,
     ACPI_DMT_FLAGS4_4,
+    ACPI_DMT_FLAGS4_5,
+    ACPI_DMT_FLAGS4_6,
+    ACPI_DMT_FLAGS4_7,
     ACPI_DMT_FLAGS4_8,
     ACPI_DMT_FLAGS4_12,
+
+    ACPI_DMT_FLAGS5_0,
+    ACPI_DMT_FLAGS5_1,
+    ACPI_DMT_FLAGS5_2,
+    ACPI_DMT_FLAGS5_3,
+    ACPI_DMT_FLAGS5_4,
+    ACPI_DMT_FLAGS5_5,
+    ACPI_DMT_FLAGS5_6,
+    ACPI_DMT_FLAGS5_7,
+
+    ACPI_DMT_FLAGS6_0,
+    ACPI_DMT_FLAGS6_1,
+    ACPI_DMT_FLAGS6_2,
+    ACPI_DMT_FLAGS6_3,
+    ACPI_DMT_FLAGS6_4,
+    ACPI_DMT_FLAGS6_5,
+    ACPI_DMT_FLAGS6_6,
+    ACPI_DMT_FLAGS6_7,
+
+    ACPI_DMT_FLAGS7_0,
+    ACPI_DMT_FLAGS7_1,
+    ACPI_DMT_FLAGS7_2,
+    ACPI_DMT_FLAGS7_3,
+    ACPI_DMT_FLAGS7_4,
+    ACPI_DMT_FLAGS7_5,
+    ACPI_DMT_FLAGS7_6,
+    ACPI_DMT_FLAGS7_7,
+
+    ACPI_DMT_FLAGS8_0,
+    ACPI_DMT_FLAGS8_1,
+    ACPI_DMT_FLAGS8_2,
+    ACPI_DMT_FLAGS8_3,
+    ACPI_DMT_FLAGS8_4,
+    ACPI_DMT_FLAGS8_5,
+    ACPI_DMT_FLAGS8_6,
+    ACPI_DMT_FLAGS8_7,
+
     ACPI_DMT_FLAGS16_16,
+
+    /* Simple Data Types */
+
     ACPI_DMT_UINT8,
     ACPI_DMT_UINT16,
     ACPI_DMT_UINT24,

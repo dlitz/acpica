@@ -408,15 +408,64 @@ DtGetFieldType (
     case ACPI_DMT_FLAG5:
     case ACPI_DMT_FLAG6:
     case ACPI_DMT_FLAG7:
-    case ACPI_DMT_FLAGS0:
-    case ACPI_DMT_FLAGS1:
-    case ACPI_DMT_FLAGS2:
-    case ACPI_DMT_FLAGS8_2:
-    case ACPI_DMT_FLAGS4:
+    case ACPI_DMT_FLAGS2_0:
+    case ACPI_DMT_FLAGS2_1:
+    case ACPI_DMT_FLAGS2_2:
+    case ACPI_DMT_FLAGS2_3:
+    case ACPI_DMT_FLAGS2_4:
+    case ACPI_DMT_FLAGS2_5:
+    case ACPI_DMT_FLAGS2_6:
+    case ACPI_DMT_FLAGS2_7:
+    case ACPI_DMT_FLAGS3_0:
+    case ACPI_DMT_FLAGS3_1:
+    case ACPI_DMT_FLAGS3_2:
+    case ACPI_DMT_FLAGS3_3:
+    case ACPI_DMT_FLAGS3_4:
+    case ACPI_DMT_FLAGS3_5:
+    case ACPI_DMT_FLAGS3_6:
+    case ACPI_DMT_FLAGS3_7:
     case ACPI_DMT_FLAGS4_0:
+    case ACPI_DMT_FLAGS4_1:
+    case ACPI_DMT_FLAGS4_2:
+    case ACPI_DMT_FLAGS4_3:
     case ACPI_DMT_FLAGS4_4:
+    case ACPI_DMT_FLAGS4_5:
+    case ACPI_DMT_FLAGS4_6:
+    case ACPI_DMT_FLAGS4_7:
     case ACPI_DMT_FLAGS4_8:
     case ACPI_DMT_FLAGS4_12:
+    case ACPI_DMT_FLAGS5_0:
+    case ACPI_DMT_FLAGS5_1:
+    case ACPI_DMT_FLAGS5_2:
+    case ACPI_DMT_FLAGS5_3:
+    case ACPI_DMT_FLAGS5_4:
+    case ACPI_DMT_FLAGS5_5:
+    case ACPI_DMT_FLAGS5_6:
+    case ACPI_DMT_FLAGS5_7:
+    case ACPI_DMT_FLAGS6_0:
+    case ACPI_DMT_FLAGS6_1:
+    case ACPI_DMT_FLAGS6_2:
+    case ACPI_DMT_FLAGS6_3:
+    case ACPI_DMT_FLAGS6_4:
+    case ACPI_DMT_FLAGS6_5:
+    case ACPI_DMT_FLAGS6_6:
+    case ACPI_DMT_FLAGS6_7:
+    case ACPI_DMT_FLAGS7_0:
+    case ACPI_DMT_FLAGS7_1:
+    case ACPI_DMT_FLAGS7_2:
+    case ACPI_DMT_FLAGS7_3:
+    case ACPI_DMT_FLAGS7_4:
+    case ACPI_DMT_FLAGS7_5:
+    case ACPI_DMT_FLAGS7_6:
+    case ACPI_DMT_FLAGS7_7:
+    case ACPI_DMT_FLAGS8_0:
+    case ACPI_DMT_FLAGS8_1:
+    case ACPI_DMT_FLAGS8_2:
+    case ACPI_DMT_FLAGS8_3:
+    case ACPI_DMT_FLAGS8_4:
+    case ACPI_DMT_FLAGS8_5:
+    case ACPI_DMT_FLAGS8_6:
+    case ACPI_DMT_FLAGS8_7:
     case ACPI_DMT_FLAGS16_16:
 
         Type = DT_FIELD_TYPE_FLAG;
@@ -564,15 +613,64 @@ DtGetFieldLength (
     case ACPI_DMT_FLAG5:
     case ACPI_DMT_FLAG6:
     case ACPI_DMT_FLAG7:
-    case ACPI_DMT_FLAGS0:
-    case ACPI_DMT_FLAGS1:
-    case ACPI_DMT_FLAGS2:
-    case ACPI_DMT_FLAGS8_2:
-    case ACPI_DMT_FLAGS4:
+    case ACPI_DMT_FLAGS2_0:
+    case ACPI_DMT_FLAGS2_1:
+    case ACPI_DMT_FLAGS2_2:
+    case ACPI_DMT_FLAGS2_3:
+    case ACPI_DMT_FLAGS2_4:
+    case ACPI_DMT_FLAGS2_5:
+    case ACPI_DMT_FLAGS2_6:
+    case ACPI_DMT_FLAGS2_7:
+    case ACPI_DMT_FLAGS3_0:
+    case ACPI_DMT_FLAGS3_1:
+    case ACPI_DMT_FLAGS3_2:
+    case ACPI_DMT_FLAGS3_3:
+    case ACPI_DMT_FLAGS3_4:
+    case ACPI_DMT_FLAGS3_5:
+    case ACPI_DMT_FLAGS3_6:
+    case ACPI_DMT_FLAGS3_7:
     case ACPI_DMT_FLAGS4_0:
+    case ACPI_DMT_FLAGS4_1:
+    case ACPI_DMT_FLAGS4_2:
+    case ACPI_DMT_FLAGS4_3:
     case ACPI_DMT_FLAGS4_4:
+    case ACPI_DMT_FLAGS4_5:
+    case ACPI_DMT_FLAGS4_6:
+    case ACPI_DMT_FLAGS4_7:
     case ACPI_DMT_FLAGS4_8:
     case ACPI_DMT_FLAGS4_12:
+    case ACPI_DMT_FLAGS5_0:
+    case ACPI_DMT_FLAGS5_1:
+    case ACPI_DMT_FLAGS5_2:
+    case ACPI_DMT_FLAGS5_3:
+    case ACPI_DMT_FLAGS5_4:
+    case ACPI_DMT_FLAGS5_5:
+    case ACPI_DMT_FLAGS5_6:
+    case ACPI_DMT_FLAGS5_7:
+    case ACPI_DMT_FLAGS6_0:
+    case ACPI_DMT_FLAGS6_1:
+    case ACPI_DMT_FLAGS6_2:
+    case ACPI_DMT_FLAGS6_3:
+    case ACPI_DMT_FLAGS6_4:
+    case ACPI_DMT_FLAGS6_5:
+    case ACPI_DMT_FLAGS6_6:
+    case ACPI_DMT_FLAGS6_7:
+    case ACPI_DMT_FLAGS7_0:
+    case ACPI_DMT_FLAGS7_1:
+    case ACPI_DMT_FLAGS7_2:
+    case ACPI_DMT_FLAGS7_3:
+    case ACPI_DMT_FLAGS7_4:
+    case ACPI_DMT_FLAGS7_5:
+    case ACPI_DMT_FLAGS7_6:
+    case ACPI_DMT_FLAGS7_7:
+    case ACPI_DMT_FLAGS8_0:
+    case ACPI_DMT_FLAGS8_1:
+    case ACPI_DMT_FLAGS8_2:
+    case ACPI_DMT_FLAGS8_3:
+    case ACPI_DMT_FLAGS8_4:
+    case ACPI_DMT_FLAGS8_5:
+    case ACPI_DMT_FLAGS8_6:
+    case ACPI_DMT_FLAGS8_7:
     case ACPI_DMT_FLAGS16_16:
     case ACPI_DMT_LABEL:
     case ACPI_DMT_EXTRA_TEXT:

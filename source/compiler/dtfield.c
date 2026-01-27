@@ -656,60 +656,95 @@ DtCompileFlag (
         BitLength = 1;
         break;
 
-    case ACPI_DMT_FLAGS0:
+    case ACPI_DMT_FLAGS2_0:
+    case ACPI_DMT_FLAGS2_1:
+    case ACPI_DMT_FLAGS2_2:
+    case ACPI_DMT_FLAGS2_3:
+    case ACPI_DMT_FLAGS2_4:
+    case ACPI_DMT_FLAGS2_5:
+    case ACPI_DMT_FLAGS2_6:
+    case ACPI_DMT_FLAGS2_7:
 
-        BitPosition = 0;
+        BitPosition = Info->Opcode - ACPI_DMT_FLAGS2_0;
         BitLength = 2;
         break;
 
+    case ACPI_DMT_FLAGS3_0:
+    case ACPI_DMT_FLAGS3_1:
+    case ACPI_DMT_FLAGS3_2:
+    case ACPI_DMT_FLAGS3_3:
+    case ACPI_DMT_FLAGS3_4:
+    case ACPI_DMT_FLAGS3_5:
+    case ACPI_DMT_FLAGS3_6:
+    case ACPI_DMT_FLAGS3_7:
 
-    case ACPI_DMT_FLAGS1:
-
-        BitPosition = 1;
-        BitLength = 2;
-        break;
-
-
-    case ACPI_DMT_FLAGS2:
-
-        BitPosition = 2;
-        BitLength = 2;
-        break;
-
-    case ACPI_DMT_FLAGS8_2:
-
-        BitPosition = 2;
-        BitLength = 8;
-        break;
-
-    case ACPI_DMT_FLAGS4:
-
-        BitPosition = 4;
-        BitLength = 2;
+        BitPosition = Info->Opcode - ACPI_DMT_FLAGS3_0;
+        BitLength = 3;
         break;
 
     case ACPI_DMT_FLAGS4_0:
-
-        BitPosition = 0;
-        BitLength = 4;
-        break;
-
+    case ACPI_DMT_FLAGS4_1:
+    case ACPI_DMT_FLAGS4_2:
+    case ACPI_DMT_FLAGS4_3:
     case ACPI_DMT_FLAGS4_4:
+    case ACPI_DMT_FLAGS4_5:
+    case ACPI_DMT_FLAGS4_6:
+    case ACPI_DMT_FLAGS4_7:
 
-        BitPosition = 4;
+        BitPosition = Info->Opcode - ACPI_DMT_FLAGS4_0;
         BitLength = 4;
         break;
 
-    case ACPI_DMT_FLAGS4_8:
+    case ACPI_DMT_FLAGS5_0:
+    case ACPI_DMT_FLAGS5_1:
+    case ACPI_DMT_FLAGS5_2:
+    case ACPI_DMT_FLAGS5_3:
+    case ACPI_DMT_FLAGS5_4:
+    case ACPI_DMT_FLAGS5_5:
+    case ACPI_DMT_FLAGS5_6:
+    case ACPI_DMT_FLAGS5_7:
 
-        BitPosition = 8;
-        BitLength = 4;
+        BitPosition = Info->Opcode - ACPI_DMT_FLAGS5_0;
+        BitLength = 5;
         break;
 
-    case ACPI_DMT_FLAGS4_12:
+    case ACPI_DMT_FLAGS6_0:
+    case ACPI_DMT_FLAGS6_1:
+    case ACPI_DMT_FLAGS6_2:
+    case ACPI_DMT_FLAGS6_3:
+    case ACPI_DMT_FLAGS6_4:
+    case ACPI_DMT_FLAGS6_5:
+    case ACPI_DMT_FLAGS6_6:
+    case ACPI_DMT_FLAGS6_7:
 
-        BitPosition = 12;
-        BitLength = 4;
+        BitPosition = Info->Opcode - ACPI_DMT_FLAGS6_0;
+        BitLength = 6;
+        break;
+
+    case ACPI_DMT_FLAGS7_0:
+    case ACPI_DMT_FLAGS7_1:
+    case ACPI_DMT_FLAGS7_2:
+    case ACPI_DMT_FLAGS7_3:
+    case ACPI_DMT_FLAGS7_4:
+    case ACPI_DMT_FLAGS7_5:
+    case ACPI_DMT_FLAGS7_6:
+    case ACPI_DMT_FLAGS7_7:
+
+        BitPosition = Info->Opcode - ACPI_DMT_FLAGS7_0;
+        BitLength = 7;
+        break;
+
+    case ACPI_DMT_FLAGS8_0:
+    case ACPI_DMT_FLAGS8_1:
+    case ACPI_DMT_FLAGS8_2:
+    case ACPI_DMT_FLAGS8_3:
+    case ACPI_DMT_FLAGS8_4:
+    case ACPI_DMT_FLAGS8_5:
+    case ACPI_DMT_FLAGS8_6:
+    case ACPI_DMT_FLAGS8_7:
+
+        BitPosition = Info->Opcode - ACPI_DMT_FLAGS8_0;
+        BitLength = 8;
         break;
 
     case ACPI_DMT_FLAGS16_16:
@@ -733,7 +768,13 @@ DtCompileFlag (
         Value = 0;
     }
 
-    *Buffer |= (UINT8) (Value << BitPosition);
+    if (BitPosition + BitLength > 16) {
+        *(UINT32 *)Buffer |= (UINT32) (Value << BitPosition);
+    } else if (BitPosition + BitLength > 8) {
+        *(UINT16 *)Buffer |= (UINT16) (Value << BitPosition);
+    } else {
+        *Buffer |= (UINT8) (Value << BitPosition);
+    }
 }
 
 
