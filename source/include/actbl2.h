@@ -1301,7 +1301,7 @@ typedef struct acpi_ivrs_hardware_11
     UINT16                  Info;               /* MSI number and unit ID */
     UINT32                  Attributes;
     UINT64                  EfrRegisterImage;
-    UINT64                  Reserved;
+    UINT64                  EfrRegisterImage2;
 } ACPI_IVRS_HARDWARE2;
 
 /* Masks for Info field above */
