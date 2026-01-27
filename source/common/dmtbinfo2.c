@@ -562,7 +562,21 @@ ACPI_DMTABLE_INFO           AcpiDmTableInfoIvrsHware1[] =
     {ACPI_DMT_UINT64,   ACPI_IVRS0_OFFSET (BaseAddress),            "Base Address", 0},
     {ACPI_DMT_UINT16,   ACPI_IVRS0_OFFSET (PciSegmentGroup),        "PCI Segment Group", 0},
     {ACPI_DMT_UINT16,   ACPI_IVRS0_OFFSET (Info),                   "Virtualization Info", 0},
-    {ACPI_DMT_UINT32,   ACPI_IVRS0_OFFSET (FeatureReporting),       "Feature Reporting", 0},
+    {ACPI_DMT_UINT32,   ACPI_IVRS0_OFFSET (FeatureReporting),       "Feature Reporting (decoded below)", DT_FLAG},
+    {ACPI_DMT_FLAG0,    ACPI_IVRS0_FLAG_OFFSET (FeatureReporting, 0),   "x2APIC Support (XTSup)", 0},
+    {ACPI_DMT_FLAG1,    ACPI_IVRS0_FLAG_OFFSET (FeatureReporting, 0),   "NX Support (NXSup)", 0},
+    {ACPI_DMT_FLAG2,    ACPI_IVRS0_FLAG_OFFSET (FeatureReporting, 0),   "Guest Translations Support (GTSup)", 0},
+    {ACPI_DMT_FLAGS2_3, ACPI_IVRS0_FLAG_OFFSET (FeatureReporting, 0),   "Guest CR3 Root Table Level Support (GLXSup)", 0},
+    {ACPI_DMT_FLAG5,    ACPI_IVRS0_FLAG_OFFSET (FeatureReporting, 0),   "INVALIDATE_IOMMU_ALL Support (IASup)", 0},
+    {ACPI_DMT_FLAG6,    ACPI_IVRS0_FLAG_OFFSET (FeatureReporting, 0),   "Guest Virtual APIC Support (GASup)", 0},
+    {ACPI_DMT_FLAG7,    ACPI_IVRS0_FLAG_OFFSET (FeatureReporting, 0),   "Hardware Error Registers Support (HESup)", 0},
+    {ACPI_DMT_FLAGS5_0, ACPI_IVRS0_FLAG_OFFSET (FeatureReporting, 1),   "Maximum PASID (PASmax)", 0},
+    {ACPI_DMT_FLAGS4_5, ACPI_IVRS0_FLAG_OFFSET (FeatureReporting, 1),   "Perf Counters Per Counter Bank (PNCounters)", 0},
+    {ACPI_DMT_FLAGS6_1, ACPI_IVRS0_FLAG_OFFSET (FeatureReporting, 2),   "Perf Counter Banks (PNBanks)", 0},
+    {ACPI_DMT_FLAGS5_7, ACPI_IVRS0_FLAG_OFFSET (FeatureReporting, 2),   "Peripheral Page Requests MSI Num (MsiNumPPR)", 0},
+    {ACPI_DMT_FLAGS2_4, ACPI_IVRS0_FLAG_OFFSET (FeatureReporting, 3),   "Guest Address Translation Size (GATS)", 0},
+    {ACPI_DMT_FLAGS2_6, ACPI_IVRS0_FLAG_OFFSET (FeatureReporting, 3),   "Host Address Translation Size (HATS)", 0},
+
     ACPI_DMT_TERMINATOR
 };
 
