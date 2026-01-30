@@ -535,7 +535,17 @@ ACPI_DMTABLE_INFO           AcpiDmTableInfoIovtdev[] =
 
 ACPI_DMTABLE_INFO           AcpiDmTableInfoIvrs[] =
 {
-    {ACPI_DMT_UINT32,   ACPI_IVRS_OFFSET (Info),                    "Virtualization Info", 0},
+    {ACPI_DMT_UINT32,   ACPI_IVRS_OFFSET (Info),                    "Virtualization Info (IVinfo) (decoded below)", DT_FLAG},
+    {ACPI_DMT_FLAG0,        ACPI_IVRS_FLAG_OFFSET (Info, 0),            "Extended Feature Support (EFRSup)", 0},
+    {ACPI_DMT_FLAG1,        ACPI_IVRS_FLAG_OFFSET (Info, 0),            "DMA Remap Support", 0},
+    {ACPI_DMT_FLAGS3_2,     ACPI_IVRS_FLAG_OFFSET (Info, 0),            "Reserved[4-2]", 0},
+    {ACPI_DMT_FLAGS3_5,     ACPI_IVRS_FLAG_OFFSET (Info, 0),            "Guest Virtual Address Width (GVAsize)", 0},
+    {ACPI_DMT_FLAGS7_0,     ACPI_IVRS_FLAG_OFFSET (Info, 1),            "System Physical Address Size (PAsize)", 0},
+    {ACPI_DMT_FLAGS7_7,     ACPI_IVRS_FLAG_OFFSET (Info, 1),            "Virtual Address Size (VAsize)", 0},
+    {ACPI_DMT_FLAG6,        ACPI_IVRS_FLAG_OFFSET (Info, 2),            "ATS response addr range reserved (HtAtsRev)", 0},
+    {ACPI_DMT_FLAG7,        ACPI_IVRS_FLAG_OFFSET (Info, 2),            "Reserved[23]", 0},
+    {ACPI_DMT_FLAGS8_0,     ACPI_IVRS_FLAG_OFFSET (Info, 3),            "Reserved[3-24]", 0},
+
     {ACPI_DMT_UINT64,   ACPI_IVRS_OFFSET (Reserved),                "Reserved", 0},
     ACPI_DMT_TERMINATOR
 };
