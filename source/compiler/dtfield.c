@@ -747,10 +747,34 @@ DtCompileFlag (
         BitLength = 8;
         break;
 
+    case ACPI_DMT_FLAGS12_1:
+
+        BitPosition = 1;
+        BitLength = 12;
+        break;
+
+    case ACPI_DMT_FLAGS16_0:
+
+        BitPosition = 0;
+        BitLength = 16;
+        break;
+
     case ACPI_DMT_FLAGS16_16:
 
         BitPosition = 16;
         BitLength = 16;
+        break;
+
+    case ACPI_DMT_FLAGS24_0:
+
+        BitPosition = 0;
+        BitLength = 24;
+        break;
+
+    case ACPI_DMT_FLAGS32_0:
+
+        BitPosition = 0;
+        BitLength = 32;
         break;
 
     default:

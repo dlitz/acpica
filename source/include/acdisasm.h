@@ -276,7 +276,14 @@ typedef enum
     ACPI_DMT_FLAGS8_6,
     ACPI_DMT_FLAGS8_7,
 
+    ACPI_DMT_FLAGS12_1,
+
+    ACPI_DMT_FLAGS16_0,
     ACPI_DMT_FLAGS16_16,
+
+    ACPI_DMT_FLAGS24_0,
+
+    ACPI_DMT_FLAGS32_0,
 
     /* Simple Data Types */
 

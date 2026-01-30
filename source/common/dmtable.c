@@ -1505,11 +1505,37 @@ AcpiDmDumpTable (
             AcpiOsPrintf ("%2.2X\n", (*(UINT32 *)Target >> (Info->Opcode - ACPI_DMT_FLAGS8_0)) & 0xFF);
             break;
 
+        /* 12-bit Flag fields */
+
+        case ACPI_DMT_FLAGS12_1:
+
+            AcpiOsPrintf ("%4.4X\n", (*(UINT16 *)Target >> 1) & 0x0FFF);
+            break;
+
         /* 16-bit Flag fields */
+
+        case ACPI_DMT_FLAGS16_0:
+
+            AcpiOsPrintf ("%4.4X\n", *(UINT16 *)Target & 0xFFFF);
+            break;
 
         case ACPI_DMT_FLAGS16_16:
 
             AcpiOsPrintf ("%4.4X\n", (*(UINT32 *)Target >> 16) & 0xFFFF);
+            break;
+
+        /* 24-bit Flag fields */
+
+        case ACPI_DMT_FLAGS24_0:
+
+            AcpiOsPrintf ("%6.6X\n", *(UINT32 *)Target & 0x00FFFFFF);
+            break;
+
+        /* 32-bit Flag fields */
+
+        case ACPI_DMT_FLAGS32_0:
+
+            AcpiOsPrintf ("%8.8X\n", *(UINT32 *)Target);
             break;
 
         /* Integer Data Types */

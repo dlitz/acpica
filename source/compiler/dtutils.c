@@ -466,7 +466,11 @@ DtGetFieldType (
     case ACPI_DMT_FLAGS8_5:
     case ACPI_DMT_FLAGS8_6:
     case ACPI_DMT_FLAGS8_7:
+    case ACPI_DMT_FLAGS12_1:
+    case ACPI_DMT_FLAGS16_0:
     case ACPI_DMT_FLAGS16_16:
+    case ACPI_DMT_FLAGS24_0:
+    case ACPI_DMT_FLAGS32_0:
 
         Type = DT_FIELD_TYPE_FLAG;
         break;
@@ -671,7 +675,11 @@ DtGetFieldLength (
     case ACPI_DMT_FLAGS8_5:
     case ACPI_DMT_FLAGS8_6:
     case ACPI_DMT_FLAGS8_7:
+    case ACPI_DMT_FLAGS12_1:
+    case ACPI_DMT_FLAGS16_0:
     case ACPI_DMT_FLAGS16_16:
+    case ACPI_DMT_FLAGS24_0:
+    case ACPI_DMT_FLAGS32_0:
     case ACPI_DMT_LABEL:
     case ACPI_DMT_EXTRA_TEXT:
 
